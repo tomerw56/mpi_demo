@@ -1,0 +1,11 @@
+version: "3.8"
+
+services:
+  mpi-demo:
+    image: mpi_demo
+    container_name: mpi-demo
+    environment:
+        - OMPI_ALLOW_RUN_AS_ROOT=1
+        - OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+    command: mpiexec --allow-run-as-root -np 3 ./master
+    restart: "no"
